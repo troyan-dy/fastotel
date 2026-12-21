@@ -71,7 +71,12 @@ class OTLPSpanProcessor(SpanProcessor):
         self._schedule_delay_millis = _batch.schedule_delay_millis(schedule_delay_millis)
         self._max_export_batch_size = _batch.max_export_batch_size(max_export_batch_size)
         self._export_timeout_millis = _batch.export_timeout_millis(export_timeout_millis)
-        _batch.check(self._max_queue_size, self._schedule_delay_millis, self._max_export_batch_size)
+        _batch.check(
+            self._max_queue_size,
+            self._schedule_delay_millis,
+            self._max_export_batch_size,
+            self._export_timeout_millis,
+        )
         # As by requests, the TLS files matter only to an https:// endpoint; a file that cannot be read or holds no
         # certificate or key raises here, where the reference fails every export
         https = urlsplit(self._endpoint).scheme == "https"

@@ -108,8 +108,9 @@ _OWS = r"[ \t]*"
 _KEY_FORMAT = r"[\x21\x23-\x27\x2a\x2b\x2d\x2e\x30-\x39\x41-\x5a\x5e-\x7a\x7c\x7e]+"
 _VALUE_FORMAT = r"[\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]*"
 _LIBERAL_VALUE_FORMAT = r"[\x20\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]*"
-_HEADER_PATTERN = re.compile(rf"{_OWS}{_KEY_FORMAT}{_OWS}={_OWS}{_VALUE_FORMAT}{_OWS}")
-_LIBERAL_HEADER_PATTERN = re.compile(rf"{_OWS}{_KEY_FORMAT}{_OWS}={_OWS}{_LIBERAL_VALUE_FORMAT}{_OWS}")
+_KEY_PART = rf"{_OWS}{_KEY_FORMAT}{_OWS}"
+_HEADER_PATTERN = re.compile(rf"{_KEY_PART}={_OWS}{_VALUE_FORMAT}{_OWS}")
+_LIBERAL_HEADER_PATTERN = re.compile(rf"{_KEY_PART}={_OWS}{_LIBERAL_VALUE_FORMAT}{_OWS}")
 _DELIMITER_PATTERN = re.compile(r"[ \t]*,[ \t]*")
 _INVALID_HEADER = (
     "Header format invalid! Header values in environment variables must be "
