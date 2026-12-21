@@ -127,12 +127,16 @@ def test_reads_the_settings_as_batch_span_processor_does(
     reference = _reference(caplog, kwargs)
     if isinstance(reference[0], str) and reference[0].startswith("invalid literal"):
         pytest.skip("this SDK fails on a variable it cannot parse; fastotel does what current ones do")
+    if isinstance(reference[0], str) and reference[0] == "schedule_delay_millis must be positive.":
+        pytest.skip("this SDK uses the pre-1.46 schedule_delay_millis check; fastotel follows current ones")
+    if isinstance(reference[0], tuple) and reference[0][3] <= 0:
+        pytest.skip("this SDK does not check export_timeout_millis; fastotel follows current ones")
     assert _fastotel(caplog, kwargs) == reference
 
 
 def test_refuses_a_schedule_delay_of_nan() -> None:
     # A deliberate difference (ADR 0004): BatchSpanProcessor takes it and its worker spins
-    with pytest.raises(ValueError, match="schedule_delay_millis must be positive"):
+    with pytest.raises(ValueError, match="schedule_delay_millis must be non-negative"):
         OTLPSpanProcessor(schedule_delay_millis=math.nan)
 
 

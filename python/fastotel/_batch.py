@@ -42,21 +42,24 @@ def export_timeout_millis(argument: float | None) -> float:
     return argument
 
 
-def check(  # noqa: WPS238 - the four checks of BatchSpanProcessor, in its order
+def check(  # noqa: WPS238 - the five checks of BatchSpanProcessor, in its order
     max_queue_size: int,
     schedule_delay_millis: float,
     max_export_batch_size: int,
+    export_timeout_millis: float,
 ) -> None:
     # The checks and messages of BatchSpanProcessor
     if max_queue_size <= 0:
         raise ValueError("max_queue_size must be a positive integer.")
-    # `not > 0` also refuses NaN, which the SDK lets through to spin its worker
-    if not schedule_delay_millis > 0:
-        raise ValueError("schedule_delay_millis must be positive.")
+    # `not >= 0` also refuses NaN, which the SDK lets through to spin its worker
+    if not schedule_delay_millis >= 0:
+        raise ValueError("schedule_delay_millis must be non-negative.")
     if max_export_batch_size <= 0:
         raise ValueError("max_export_batch_size must be a positive integer.")
     if max_export_batch_size > max_queue_size:
         raise ValueError("max_export_batch_size must be less than or equal to max_queue_size.")
+    if not export_timeout_millis > 0:
+        raise ValueError("export_timeout_millis must be positive.")
 
 
 def _from_environ(name: str, default: int) -> int:

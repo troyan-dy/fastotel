@@ -11,8 +11,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Python lockfile updated to the latest releases (OpenTelemetry 1.46.2, maturin 1.16, ruff 0.17.8, mypy 2.5,
-  pytest 9.2, wemake-python-styleguide 1.9.1, hypothesis 6.177). The package's own dependencies and behaviour are
-  unchanged.
+  pytest 9.2, wemake-python-styleguide 1.9.1, hypothesis 6.177).
+- Aligned `OTLPSpanProcessor` batching validation with `opentelemetry-sdk` 1.46: `schedule_delay_millis` now allows
+  `0` (non-negative) and `export_timeout_millis` must be positive.
 - CI workflows updated to `astral-sh/setup-uv@v10.4.2`.
 - Added the Python 3.15 classifier to `pyproject.toml` and updated the `README.md` compatibility table and lint
   command description.
