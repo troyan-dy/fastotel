@@ -6,6 +6,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-21
+
+### Changed
+
+- Python lockfile updated to the latest releases (OpenTelemetry 1.46.2, maturin 1.16, ruff 0.17.8, mypy 2.5,
+  pytest 9.2, wemake-python-styleguide 1.9.1, hypothesis 6.177).
+- Aligned `OTLPSpanProcessor` batching validation with `opentelemetry-sdk` 1.46: `schedule_delay_millis` now allows
+  `0` (non-negative) and `export_timeout_millis` must be positive.
+- CI workflows updated to `astral-sh/setup-uv@v10.4.2`.
+- Added the Python 3.15 classifier to `pyproject.toml` and updated the `README.md` compatibility table and lint
+  command description.
+
 ## [0.9.1] - 2026-10-24
 
 ### Changed
@@ -160,7 +172,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Releases: every version that reaches `master` is published to PyPI through Trusted Publishing, tagged and
   given release notes from this file.
 
-[Unreleased]: https://github.com/troyan-dy/fastotel/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/troyan-dy/fastotel/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/troyan-dy/fastotel/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/troyan-dy/fastotel/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/troyan-dy/fastotel/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/troyan-dy/fastotel/compare/v0.7.0...v0.8.0
