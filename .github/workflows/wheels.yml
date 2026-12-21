@@ -30,7 +30,7 @@ jobs:
       PLATFORM: ${{ matrix.platform.python }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install the interpreters
         if: matrix.platform.python
         shell: bash
@@ -64,7 +64,7 @@ jobs:
           }
           check 3.11 abi3
           check 3.14 abi3
-          check 3.15 abi3  # a pre-release: the abi3 wheel has to keep working on it
+          check 3.15 abi3  # the abi3 wheel has to keep working on 3.15
           check 3.14+freethreaded cp314t
       - uses: actions/upload-artifact@v7
         with:

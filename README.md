@@ -32,10 +32,9 @@ Wheels are built for Linux (glibc and musl), macOS and Windows, x86_64 and arm64
 
 | Python | Wheel | Tested in CI |
 | --- | --- | --- |
-| CPython 3.11, 3.12, 3.13, 3.14 | one `abi3` wheel per platform, which also covers later versions | yes |
+| CPython 3.11, 3.12, 3.13, 3.14, 3.15 | one `abi3` wheel per platform, which also covers later versions | yes |
 | CPython 3.14t, free-threaded | `cp314t`; the GIL stays off after import | yes |
-| CPython 3.15 (pre-release) | the `abi3` wheel | yes |
-| CPython 3.15t (pre-release) | none yet: builds from the sdist; a wheel ships with 3.15.0 | yes, from source |
+| CPython 3.15t, free-threaded | none yet: builds from the sdist | yes, from source |
 
 CPython 3.10 reached end of life on 2026-10-01 and is not supported. Free-threaded 3.13t is not supported
 either: it was experimental, and PyO3 builds free-threaded extensions from 3.14 on.
@@ -148,7 +147,7 @@ Needs [uv](https://docs.astral.sh/uv/) and a Rust toolchain ([rustup](https://ru
 ```bash
 make install   # build the extension, install the dev dependencies
 make test      # run the tests, those of the Rust export pipeline (crates/export) too
-make lint      # ruff, mypy, cargo fmt, clippy
+make lint      # ruff, wemake-python-styleguide, mypy, cargo fmt, clippy
 make bench     # what the stock SDK costs an application, on a GIL and a free-threaded build (~30 min)
 ```
 
